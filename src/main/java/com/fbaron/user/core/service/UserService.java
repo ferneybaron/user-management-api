@@ -1,0 +1,36 @@
+package com.fbaron.user.core.service;
+
+import com.fbaron.user.core.exception.UserAlreadyExistsException;
+import com.fbaron.user.core.model.User;
+import com.fbaron.user.core.repository.UserCommandRepository;
+import com.fbaron.user.core.repository.UserQueryRepository;
+import com.fbaron.user.core.usecase.RegisterUserUseCase;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
+@RequiredArgsConstructor
+public class UserService implements RegisterUserUseCase {
+
+    private final UserQueryRepository userQueryRepository;
+    private final UserCommandRepository userCommandRepository;
+
+    @Override
+    public User register(User user) {
+        var username = user.getUsername();
+        var email = user.getEmail();
+        log.info("Registering new user with username={}", user.getUsername());
+
+        if (userQueryRepository.existsByUsername(username)) {
+            throw new UserAlreadyExistsException("username", username);
+        }
+        if (userQueryRepository.existsByEmail(email)) {
+            throw new UserAlreadyExistsException("email", email);
+        }
+
+        User saved = userCommandRepository.save(user);
+
+        log.info("User registered successfully with id={}", saved.getId());
+        return saved;
+    }
+}
