@@ -8,3 +8,22 @@ spring:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
     defer-datasource-initialization: false
+
+# OpenAPI / SpringDoc configuration
+springdoc:
+  api-docs:
+    path: /api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operationsSorter: method
+    tagsSorter: alpha
+    displayRequestDuration: true
+    defaultModelsExpandDepth: 1
+    defaultModelExpandDepth: 1
+    tryItOutEnabled: true
+    filter: true
+  show-actuator: false
+  packages-to-scan: com.fbaron.user
+  paths-to-match: /api/**

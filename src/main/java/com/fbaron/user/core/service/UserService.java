@@ -28,6 +28,7 @@ public class UserService implements RegisterUserUseCase {
             throw new UserAlreadyExistsException("email", email);
         }
 
+        user.activate();
         User saved = userCommandRepository.save(user);
 
         log.info("User registered successfully with id={}", saved.getId());

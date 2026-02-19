@@ -31,6 +31,12 @@ public class User {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
+    /** Activates the user. */
+    public void activate() {
+        this.active = true;
+        this.updatedAt = LocalDateTime.now();
+    }
+
     /** Deactivates the user (soft-delete). */
     public void deactivate() {
         this.active = false;

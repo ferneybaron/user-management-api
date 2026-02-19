@@ -1,0 +1,43 @@
+package com.fbaron.user.web.rest;
+
+import com.fbaron.user.web.dto.RegisterUserDto;
+import com.fbaron.user.web.dto.UserDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
+
+@Tag(name = "Users", description = "Users master data operations")
+public interface UserRestApi {
+
+    @Operation(summary = "Create user", description = "Registers a new user in the system.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "User created successfully",
+                    content = @Content(schema = @Schema(implementation = UserDto.class))),
+            @ApiResponse(responseCode = "400", description = "Validation error",
+                    content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
+    })
+    ResponseEntity<UserDto> registerUser(
+            @RequestBody(required = true, description = "User registration payload",
+                    content = @Content(schema = @Schema(implementation = RegisterUserDto.class),
+                            examples = @ExampleObject(
+                                    name = "Create user example",
+                                    value = """
+                                            {
+                                              "username": "jdoe",
+                                              "email": "jdoe@example.com",
+                                              "firstName": "John",
+                                              "lastName": "Doe",
+                                              "role": "USER"
+                                            }
+                                            """
+                            )))
+            RegisterUserDto dto);
+    
+}
