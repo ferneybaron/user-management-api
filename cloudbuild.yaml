@@ -63,3 +63,8 @@ steps:
 images:
   - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$SHORT_SHA"
   - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:latest"
+
+volumes:
+  - name: 'docker_socket'
+    hostPath:
+      path: '/var/run/docker.sock'
