@@ -1,5 +1,6 @@
 package com.fbaron.user.web.rest;
 
+import com.fbaron.user.web.dto.EditUserDto;
 import com.fbaron.user.web.dto.RegisterUserDto;
 import com.fbaron.user.web.dto.UserDto;
 import io.swagger.v3.oas.annotations.Operation;
@@ -51,8 +52,35 @@ public interface UserRestApi {
     })
     ResponseEntity<List<UserDto>> getAllUsers();
 
+    @Operation(summary = "Get User by id", description = "Returns User details for the provided id.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "User retrieved successfully"),
+            @ApiResponse(responseCode = "404", description = "User not found",
+                    content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
+    })
     ResponseEntity<UserDto> getById(
-            @Parameter(description = "User id", example = "0f4df2de-fffb-4a24-9891-381ecf4f0f87")
+            @Parameter(description = "Unique user identifier", example = "0f4df2de-fffb-4a24-9891-381ecf4f0f87")
             UUID id);
-    
+
+    ResponseEntity<UserDto> editUser(
+            @Parameter(description = "Unique user identifier",
+                    example = "0f4df2de-fffb-4a24-9891-381ecf4f0f87",
+                    required = true)
+            UUID id,
+            @RequestBody(required = true, description = "Edit User payload",
+                    content = @Content(schema = @Schema(implementation = RegisterUserDto.class),
+                            examples = @ExampleObject(
+                                    name = "Edit user example",
+                                    value = """
+                                            {
+                                              "email": "jdoe@example.com",
+                                              "firstName": "John",
+                                              "lastName": "Doe",
+                                              "role": "USER",
+                                              "active": true
+                                            }
+                                            """
+                            )))
+            EditUserDto dto);
+
 }

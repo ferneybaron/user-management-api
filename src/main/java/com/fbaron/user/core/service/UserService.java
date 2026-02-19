@@ -5,6 +5,7 @@ import com.fbaron.user.core.exception.UserNotFoundException;
 import com.fbaron.user.core.model.User;
 import com.fbaron.user.core.repository.UserCommandRepository;
 import com.fbaron.user.core.repository.UserQueryRepository;
+import com.fbaron.user.core.usecase.EditUserUseCase;
 import com.fbaron.user.core.usecase.GetUserUseCase;
 import com.fbaron.user.core.usecase.RegisterUserUseCase;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +16,7 @@ import java.util.UUID;
 
 @Slf4j
 @RequiredArgsConstructor
-public class UserService implements RegisterUserUseCase, GetUserUseCase {
+public class UserService implements RegisterUserUseCase, GetUserUseCase, EditUserUseCase {
 
     private final UserQueryRepository userQueryRepository;
     private final UserCommandRepository userCommandRepository;
@@ -51,5 +52,24 @@ public class UserService implements RegisterUserUseCase, GetUserUseCase {
         log.info("Fetching user by id={}", id);
         return userQueryRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
+    }
+
+    @Override
+    public User edit(UUID userId, User user) {
+        var email = user.getEmail();
+        log.info("Updating user id={}", userId);
+
+        User existing = userQueryRepository.findById(userId)
+                .orElseThrow(() -> new UserNotFoundException(userId));
+
+        if (userQueryRepository.existsByEmailAndIdNot(email, userId)) {
+            throw new UserAlreadyExistsException("email", email);
+        }
+
+        existing.applyUpdate(user.getEmail(), user.getFirstName(), user.getLastName(), user.getRole(), user.isActive());
+        User updated = userCommandRepository.save(existing);
+
+        log.info("User id={} updated successfully", userId);
+        return updated;
     }
 }

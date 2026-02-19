@@ -43,4 +43,17 @@ public class User {
         this.updatedAt = LocalDateTime.now();
     }
 
+    /**
+     * Applies a partial update to this user, preserving immutable fields
+     * (createdAt) and auto-setting updatedAt.
+     */
+    public void applyUpdate(String email, String firstName, String lastName, UserRole role, boolean active) {
+        this.email = email;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.role = role;
+        this.active = active;
+        this.updatedAt = LocalDateTime.now();
+    }
+
 }

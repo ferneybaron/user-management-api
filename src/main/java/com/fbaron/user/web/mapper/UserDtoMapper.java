@@ -1,6 +1,7 @@
 package com.fbaron.user.web.mapper;
 
 import com.fbaron.user.core.model.User;
+import com.fbaron.user.web.dto.EditUserDto;
 import com.fbaron.user.web.dto.RegisterUserDto;
 import com.fbaron.user.web.dto.UserDto;
 import org.mapstruct.Mapper;
@@ -22,7 +23,7 @@ public interface UserDtoMapper {
      * handle the camelCase ↔ record component name alignment.
      */
     UserDto toDto(User source);
-    
+
     /**
      * Converts a {@link RegisterUserDto} from the registration request to a domain {@link User} model.
      * Used during user creation to map incoming registration data to the core domain entity.
@@ -32,6 +33,18 @@ public interface UserDtoMapper {
     @Mapping(target = "updatedAt", ignore = true)
     @Mapping(target = "active", ignore = true)
     User toModel(RegisterUserDto source);
+
+    /**
+     * Converts a {@link EditUserDto} from the registration request to a domain {@link User} model.
+     * Used during user creation to map incoming registration data to the core domain entity.
+     * Username is intentionally excluded from updates to preserve referential integrity.
+     */
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "username", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "active", ignore = true)
+    User toModel(EditUserDto source);
 
     /**
      * Converts a {@link UserDto} back to a domain {@link User} model.

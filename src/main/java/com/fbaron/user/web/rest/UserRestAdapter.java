@@ -1,7 +1,9 @@
 package com.fbaron.user.web.rest;
 
+import com.fbaron.user.core.usecase.EditUserUseCase;
 import com.fbaron.user.core.usecase.GetUserUseCase;
 import com.fbaron.user.core.usecase.RegisterUserUseCase;
+import com.fbaron.user.web.dto.EditUserDto;
 import com.fbaron.user.web.dto.RegisterUserDto;
 import com.fbaron.user.web.dto.UserDto;
 import com.fbaron.user.web.mapper.UserDtoMapper;
@@ -11,7 +13,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -27,6 +32,7 @@ public class UserRestAdapter implements UserRestApi {
 
     private final RegisterUserUseCase registerUserUseCase;
     private final GetUserUseCase getUserUseCase;
+    private final EditUserUseCase editUserUseCase;
     private final UserDtoMapper userDtoMapper;
 
     @Override
@@ -40,6 +46,7 @@ public class UserRestAdapter implements UserRestApi {
     }
 
     @Override
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<UserDto>> getAllUsers() {
         log.info("GET /api/v1/users");
         List<UserDto> responses = getUserUseCase.findAll()
@@ -51,10 +58,20 @@ public class UserRestAdapter implements UserRestApi {
     }
 
     @Override
-    public ResponseEntity<UserDto> getById(UUID id) {
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<UserDto> getById(@PathVariable("id") UUID id) {
         log.info("GET /api/v1/users/{}", id);
 
         return ResponseEntity.ok(userDtoMapper.toDto(getUserUseCase.findById(id)));
+    }
+
+    @Override
+    @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<UserDto> editUser(@PathVariable("id") UUID id, @Valid @RequestBody EditUserDto dto) {
+        log.info("PUT /api/v1/users/{}", id);
+        var user = userDtoMapper.toModel(dto);
+        var editedUser = editUserUseCase.edit(id, user);
+        return ResponseEntity.ok(userDtoMapper.toDto(editedUser));
     }
 
 }
