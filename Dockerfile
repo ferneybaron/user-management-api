@@ -4,7 +4,7 @@ RUN addgroup --system spring && adduser --system spring --ingroup spring
 
 WORKDIR /deployments
 
-COPY target/*.jar app.jar
+COPY build/libs/*.jar app.jar
 
 RUN chown -R spring:spring /deployments
 
