@@ -9,17 +9,15 @@ options:
 
 steps:
   # Run Gradle Tests
-  - name: 'gcr.io/cloud-builders/docker'
-    entrypoint: 'bash'
-    args:
-      - '-c'
-      - |
-        # Pull the gradle image manually and run it, mounting the socket
-        docker run -v /var/run/docker.sock:/var/run/docker.sock \
-                   -v /workspace:/workspace \
-                   -w /workspace \
-                   -e TESTCONTAINERS_RYUK_DISABLED=true \
-                   gcr.io/cloud-builders/gradle test
+  - name: 'gradle:8.5-jdk21'
+    entrypoint: 'gradle'
+    args: [ 'test' ]
+    env:
+      - 'DOCKER_HOST=unix:///remote/docker.sock'
+      - 'TESTCONTAINERS_RYUK_DISABLED=true'
+    volumes:
+      - name: 'docker_socket'
+        path: '/remote/docker.sock'
 
   # Build the application
   - name: "eclipse-temurin:21-jdk"
