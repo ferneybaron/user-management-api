@@ -8,6 +8,16 @@ options:
   automapSubstitutions: true
 
 steps:
+  # Run Gradle Tests
+  - name: 'gcr.io/cloud-builders/gradle'
+    args: [ 'test' ]
+    env:
+      - 'DOCKER_HOST=unix:///var/run/docker.sock'
+      - 'TESTCONTAINERS_RYUK_DISABLED=true'
+    volumes:
+      - name: 'docker_socket'
+        path: '/var/run/docker.sock'
+
   # Build the application
   - name: "eclipse-temurin:21-jdk"
     script: |
@@ -56,3 +66,9 @@ steps:
 images:
   - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$SHORT_SHA"
   - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:latest"
+
+# Testcontainers in Cloud Build
+volumes:
+  - name: 'docker_socket'
+    hostPath:
+      path: '/var/run/docker.sock'

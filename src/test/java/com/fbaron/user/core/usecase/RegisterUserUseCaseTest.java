@@ -18,6 +18,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -39,6 +40,8 @@ public class RegisterUserUseCaseTest {
     @Mock
     private UserCommandRepository userCommandRepository;
 
+    private UUID userId;
+
     private UserService underTest;
 
     @BeforeEach
@@ -47,9 +50,10 @@ public class RegisterUserUseCaseTest {
     }
 
     private User buildUser(Long id) {
+        userId = UUID.fromString("6ce03eb6-b421-4254-8fd8-64cd24376b4f");
         var localDateNow = LocalDateTime.now();
         return User.builder()
-                .id(id)
+                .id(userId)
                 .username("jdoe")
                 .email("john@example.com")
                 .firstName("John")
@@ -76,7 +80,7 @@ public class RegisterUserUseCaseTest {
 
             User result = underTest.register(userToRegister);
 
-            assertThat(result.getId()).isEqualTo(1L);
+            assertThat(result.getId()).isEqualTo(userId);
             assertThat(result.getUsername()).isEqualTo("jdoe");
             then(userCommandRepository).should().save(any(User.class));
         }

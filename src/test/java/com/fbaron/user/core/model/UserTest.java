@@ -4,15 +4,19 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class UserTest {
 
+    private UUID userId;
+
     private User buildActiveUser() {
+        userId = UUID.fromString("6ce03eb6-b421-4254-8fd8-64cd24376b4f");
         var localDateNow = LocalDateTime.now();
         return User.builder()
-                .id(1L)
+                .id(userId)
                 .username("jdoe")
                 .email("john@example.com")
                 .firstName("John")
@@ -51,7 +55,7 @@ class UserTest {
 
         user.deactivate();
 
-        assertThat(user.getId()).isEqualTo(1L);
+        assertThat(user.getId()).isEqualTo(userId);
         assertThat(user.getUsername()).isEqualTo("jdoe");
         assertThat(user.getEmail()).isEqualTo("john@example.com");
         assertThat(user.getFirstName()).isEqualTo("John");
@@ -76,7 +80,7 @@ class UserTest {
     void deactivate_neverMutatesCreatedAt() {
         LocalDateTime localDateNow = LocalDateTime.of(2024, 1, 15, 10, 0, 0);
         var user = User.builder()
-                .id(1L)
+                .id(UUID.randomUUID())
                 .username("jdoe")
                 .email("john@example.com")
                 .firstName("John")

@@ -4,6 +4,7 @@ import com.fbaron.user.core.model.User;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Outbound port (Driven Port) — read side of the CQRS split for User persistence.
@@ -22,7 +23,7 @@ public interface UserQueryRepository {
      * @param id the user's unique identifier
      * @return an {@link Optional} containing the user, or empty if not found
      */
-    Optional<User> findById(Long id);
+    Optional<User> findById(UUID id);
 
     /**
      * Checks for username uniqueness before registration.
@@ -44,5 +45,5 @@ public interface UserQueryRepository {
      * Checks email uniqueness while excluding the user being updated.
      * Prevents false positive collision when a user updates their own profile.
      */
-    boolean existsByEmailAndIdNot(String email, Long id);
+    boolean existsByEmailAndIdNot(String email, UUID id);
 }
