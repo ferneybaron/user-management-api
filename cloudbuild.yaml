@@ -20,11 +20,12 @@ steps:
         path: '/remote/docker.sock'
 
   # Build the application
-  - name: "eclipse-temurin:21-jdk"
-    script: |
-      #!/usr/bin/env bash
-      chmod +x gradlew
-      ./gradlew clean bootJar -x test
+  - name: 'gradle:8.5-jdk21'
+    entrypoint: 'gradle'
+    args: [ 'bootJar', '-x', 'test' ]
+    volumes:
+      - name: 'docker_socket'
+        path: '/remote/docker.sock'
 
   # Build AND Push
   - name: "gcr.io/cloud-builders/docker"
