@@ -13,6 +13,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 
+import java.util.List;
+
 @Tag(name = "Users", description = "Users master data operations")
 public interface UserRestApi {
 
@@ -39,5 +41,12 @@ public interface UserRestApi {
                                             """
                             )))
             RegisterUserDto dto);
+
+    @Operation(summary = "Get all users", description = "Retrieves a list of all registered users.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Users retrieved successfully",
+                    content = @Content(schema = @Schema(implementation = UserDto.class)))
+    })
+    ResponseEntity<List<UserDto>> getAllUsers();
     
 }

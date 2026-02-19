@@ -1,6 +1,7 @@
 package com.fbaron.user.config.exception;
 
 import com.fbaron.user.core.exception.UserAlreadyExistsException;
+import com.fbaron.user.core.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -56,6 +57,27 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleUserAlreadyExists(UserAlreadyExistsException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
         problem.setTitle("User Already Exists");
+        problem.setProperty("timestamp", LocalDateTime.now());
+        return problem;
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ProblemDetail handleUserNotFound(UserNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("User Not Found");
+        problem.setProperty("userId", ex.getUserId());
+        problem.setProperty("timestamp", LocalDateTime.now());
+        return problem;
+    }
+
+    // ─── Fallback ─────────────────────────────────────────────────────────────
+
+    @ExceptionHandler(Exception.class)
+    public ProblemDetail handleGenericException(Exception ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "An unexpected error occurred. Please try again or contact support.");
+        problem.setTitle("Internal Server Error");
         problem.setProperty("timestamp", LocalDateTime.now());
         return problem;
     }

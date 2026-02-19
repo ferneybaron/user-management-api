@@ -1,16 +1,21 @@
 package com.fbaron.user.core.service;
 
 import com.fbaron.user.core.exception.UserAlreadyExistsException;
+import com.fbaron.user.core.exception.UserNotFoundException;
 import com.fbaron.user.core.model.User;
 import com.fbaron.user.core.repository.UserCommandRepository;
 import com.fbaron.user.core.repository.UserQueryRepository;
+import com.fbaron.user.core.usecase.GetUserUseCase;
 import com.fbaron.user.core.usecase.RegisterUserUseCase;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.List;
+import java.util.UUID;
+
 @Slf4j
 @RequiredArgsConstructor
-public class UserService implements RegisterUserUseCase {
+public class UserService implements RegisterUserUseCase, GetUserUseCase {
 
     private final UserQueryRepository userQueryRepository;
     private final UserCommandRepository userCommandRepository;
@@ -33,5 +38,18 @@ public class UserService implements RegisterUserUseCase {
 
         log.info("User registered successfully with id={}", saved.getId());
         return saved;
+    }
+
+    @Override
+    public List<User> findAll() {
+        log.info("Fetching all users");
+        return userQueryRepository.findAll();
+    }
+
+    @Override
+    public User findById(UUID id) {
+        log.info("Fetching user by id={}", id);
+        return userQueryRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException(id));
     }
 }
