@@ -73,14 +73,24 @@ public interface UserRestApi {
                                     name = "Edit user example",
                                     value = """
                                             {
-                                              "email": "jdoe@example.com",
-                                              "firstName": "John",
-                                              "lastName": "Doe",
-                                              "role": "USER",
+                                              "email": "jdoe@jdoe.com",
+                                              "firstName": "Jane",
+                                              "lastName": "Doe II",
+                                              "role": "ADMIN",
                                               "active": true
                                             }
                                             """
                             )))
             EditUserDto dto);
+
+    @Operation(summary = "Delete user", description = "Soft delete a user in the system.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "User deleted successfully"),
+            @ApiResponse(responseCode = "404", description = "User not found",
+                    content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
+    })
+    ResponseEntity<Void> delete(
+            @Parameter(description = "Unique user identifier", example = "0f4df2de-fffb-4a24-9891-381ecf4f0f87")
+            UUID id);
 
 }

@@ -8,6 +8,7 @@ import com.fbaron.user.core.repository.UserQueryRepository;
 import com.fbaron.user.core.usecase.EditUserUseCase;
 import com.fbaron.user.core.usecase.GetUserUseCase;
 import com.fbaron.user.core.usecase.RegisterUserUseCase;
+import com.fbaron.user.core.usecase.RemoveUserUseCase;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -16,7 +17,7 @@ import java.util.UUID;
 
 @Slf4j
 @RequiredArgsConstructor
-public class UserService implements RegisterUserUseCase, GetUserUseCase, EditUserUseCase {
+public class UserService implements RegisterUserUseCase, GetUserUseCase, EditUserUseCase, RemoveUserUseCase {
 
     private final UserQueryRepository userQueryRepository;
     private final UserCommandRepository userCommandRepository;
@@ -71,5 +72,17 @@ public class UserService implements RegisterUserUseCase, GetUserUseCase, EditUse
 
         log.info("User id={} updated successfully", userId);
         return updated;
+    }
+
+    @Override
+    public void removeById(UUID userId) {
+        log.info("Deleting user id={}", userId);
+
+        User existing = userQueryRepository.findById(userId)
+                .orElseThrow(() -> new UserNotFoundException(userId));
+
+        existing.deactivate();
+        User saved = userCommandRepository.save(existing);
+        log.info("User id={} deleted successfully", userId);
     }
 }

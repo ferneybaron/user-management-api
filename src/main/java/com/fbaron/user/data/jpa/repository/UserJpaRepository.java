@@ -19,5 +19,5 @@ public interface UserJpaRepository extends JpaRepository<UserJpaEntity, UUID> {
 
     boolean existsByEmailAndIdNot(String email, UUID id);
 
-    List<UserJpaEntity> findAllByOrderByCreatedAtDesc();
+    List<UserJpaEntity> findAllByActiveTrueOrderByCreatedAtDesc();
 }

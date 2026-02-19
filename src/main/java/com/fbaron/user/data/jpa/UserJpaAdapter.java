@@ -30,7 +30,7 @@ public class UserJpaAdapter implements UserQueryRepository, UserCommandRepositor
 
     @Override
     public List<User> findAll() {
-        return userJpaRepository.findAllByOrderByCreatedAtDesc()
+        return userJpaRepository.findAllByActiveTrueOrderByCreatedAtDesc()
                 .stream()
                 .map(userJpaMapper::toModel)
                 .toList();

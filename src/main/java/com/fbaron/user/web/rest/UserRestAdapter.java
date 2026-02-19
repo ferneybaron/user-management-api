@@ -3,6 +3,7 @@ package com.fbaron.user.web.rest;
 import com.fbaron.user.core.usecase.EditUserUseCase;
 import com.fbaron.user.core.usecase.GetUserUseCase;
 import com.fbaron.user.core.usecase.RegisterUserUseCase;
+import com.fbaron.user.core.usecase.RemoveUserUseCase;
 import com.fbaron.user.web.dto.EditUserDto;
 import com.fbaron.user.web.dto.RegisterUserDto;
 import com.fbaron.user.web.dto.UserDto;
@@ -13,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -33,6 +35,7 @@ public class UserRestAdapter implements UserRestApi {
     private final RegisterUserUseCase registerUserUseCase;
     private final GetUserUseCase getUserUseCase;
     private final EditUserUseCase editUserUseCase;
+    private final RemoveUserUseCase removeUserUseCase;
     private final UserDtoMapper userDtoMapper;
 
     @Override
@@ -72,6 +75,15 @@ public class UserRestAdapter implements UserRestApi {
         var user = userDtoMapper.toModel(dto);
         var editedUser = editUserUseCase.edit(id, user);
         return ResponseEntity.ok(userDtoMapper.toDto(editedUser));
+    }
+
+    @Override
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(UUID id) {
+        log.info("DELETE /api/v1/users/{}", id);
+
+        removeUserUseCase.removeById(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
