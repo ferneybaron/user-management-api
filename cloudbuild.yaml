@@ -25,15 +25,12 @@ steps:
       chmod +x gradlew
       ./gradlew clean bootJar -x test
 
-  # Build AND Push immediately (Fixed Variable Access)
+  # Build AND Push
   - name: "gcr.io/cloud-builders/docker"
     script: |
       #!/usr/bin/env bash
-      # Variables are now available as standard env vars
       IMAGE_NAME="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}"
-      
       docker build -t "${IMAGE_NAME}:${SHORT_SHA}" -t "${IMAGE_NAME}:latest" .
-      
       docker push "${IMAGE_NAME}:${SHORT_SHA}"
       docker push "${IMAGE_NAME}:latest"
 
@@ -66,9 +63,3 @@ steps:
 images:
   - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$SHORT_SHA"
   - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:latest"
-
-# Testcontainers in Cloud Build
-volumes:
-  - name: 'docker_socket'
-    hostPath:
-      path: '/var/run/docker.sock'
