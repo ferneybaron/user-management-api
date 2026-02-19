@@ -12,11 +12,11 @@ steps:
   - name: 'gcr.io/cloud-builders/gradle'
     args: [ 'test' ]
     env:
-      - 'DOCKER_HOST=unix:///var/run/docker.sock'
+      - 'DOCKER_HOST=unix:///remote/docker.sock'
       - 'TESTCONTAINERS_RYUK_DISABLED=true'
     volumes:
       - name: 'docker_socket'
-        path: '/var/run/docker.sock'
+        path: '/remote/docker.sock'
 
   # Build the application
   - name: "eclipse-temurin:21-jdk"
