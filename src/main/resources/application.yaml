@@ -1,3 +1,13 @@
 spring:
   application:
     name: user-management-api
+
+# Actuator configuration for your /health check
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
