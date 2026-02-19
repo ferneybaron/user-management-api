@@ -3,6 +3,7 @@ package com.fbaron.user.web.rest;
 import com.fbaron.user.web.dto.RegisterUserDto;
 import com.fbaron.user.web.dto.UserDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -14,6 +15,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 
 import java.util.List;
+import java.util.UUID;
 
 @Tag(name = "Users", description = "Users master data operations")
 public interface UserRestApi {
@@ -48,5 +50,9 @@ public interface UserRestApi {
                     content = @Content(schema = @Schema(implementation = UserDto.class)))
     })
     ResponseEntity<List<UserDto>> getAllUsers();
+
+    ResponseEntity<UserDto> getById(
+            @Parameter(description = "User id", example = "0f4df2de-fffb-4a24-9891-381ecf4f0f87")
+            UUID id);
     
 }

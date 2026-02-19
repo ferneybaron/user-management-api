@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @Slf4j
 @RestController
@@ -47,6 +48,13 @@ public class UserRestAdapter implements UserRestApi {
                 .toList();
 
         return ResponseEntity.ok(responses);
+    }
+
+    @Override
+    public ResponseEntity<UserDto> getById(UUID id) {
+        log.info("GET /api/v1/users/{}", id);
+
+        return ResponseEntity.ok(userDtoMapper.toDto(getUserUseCase.findById(id)));
     }
 
 }
