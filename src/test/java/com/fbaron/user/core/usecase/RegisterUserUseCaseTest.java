@@ -25,7 +25,7 @@ import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.never;
 
 /**
- * Unit tests for {@link UserService}.
+ * Unit tests for {@link UserService#register(User)}.
  * No Spring context — pure Mockito, proving the core is framework-agnostic.
  */
 @ExtendWith(MockitoExtension.class)
