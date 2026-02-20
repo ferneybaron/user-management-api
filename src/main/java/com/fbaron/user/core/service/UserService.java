@@ -82,7 +82,7 @@ public class UserService implements RegisterUserUseCase, GetUserUseCase, EditUse
                 .orElseThrow(() -> new UserNotFoundException(userId));
 
         existing.deactivate();
-        User saved = userCommandRepository.save(existing);
+        userCommandRepository.save(existing);
         log.info("User id={} deleted successfully", userId);
     }
 }
